@@ -4,7 +4,7 @@ plugins {
 	id("org.springframework.boot") version "4.1.0"
 	id("io.spring.dependency-management") version "1.1.7"
 	id("jacoco")
-	id("info.solidsoft.pitest") version "1.15.0"
+	id("info.solidsoft.pitest") version "1.19.0"
 }
 
 group = "com.gestionlivre"
@@ -38,6 +38,17 @@ kotlin {
 	}
 }
 
+configurations.all {
+	resolutionStrategy.eachDependency {
+		if (requested.group == "org.junit.platform") {
+			useVersion("1.10.2")
+		}
+		if (requested.group == "org.junit.jupiter") {
+			useVersion("5.10.2")
+		}
+	}
+}
+
 tasks.withType<Test> {
 	useJUnitPlatform()
 	finalizedBy(tasks.jacocoTestReport)
@@ -53,5 +64,8 @@ tasks.jacocoTestReport {
 
 pitest {
 	targetClasses.set(listOf("com.gestionlivre.tp_gestion_livre.domain.*"))
-	junit5PluginVersion.set("1.2.1")
+	junit5PluginVersion.set("1.2.3")
+	pitestVersion.set("1.19.4")
+	jvmArgs.set(listOf("-XX:+EnableDynamicAgentLoading"))
+	verbose.set(true)
 }
