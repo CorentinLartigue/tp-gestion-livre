@@ -40,12 +40,18 @@ jobs:
       with:
         files: "**/build/test-results/test/TEST-*.xml"
 
-    - name: Publish JaCoCo Report
-      uses: Madrapps/jacoco-report@v1.6.1
+    - name: JaCoCo Code Coverage Report
+      id: jacoco_reporter
+      uses: PavanMudigonda/jacoco-reporter@v5.2
       with:
-        paths: ${{ github.workspace }}/build/reports/jacoco/test/jacocoTestReport.xml
-        token: ${{ secrets.GITHUB_TOKEN }}
-        title: Rapport de couverture JaCoCo
+        coverage_results_path: build/reports/jacoco/test/jacocoTestReport.xml
+        coverage_report_name: Coverage
+        coverage_report_title: JaCoCo
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        skip_check_run: false
+        minimum_coverage: 80
+        fail_below_threshold: false
+        publish_only_summary: false
 
     - name: Run PI Test (Mutation Testing)
       run: ./gradlew pitest

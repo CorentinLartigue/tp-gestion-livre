@@ -68,7 +68,6 @@ tasks.jacocoTestReport {
 pitest {
 	targetClasses.set(listOf("com.gestionlivre.tp_gestion_livre.domain.*"))
 	junit5PluginVersion.set("1.2.3")
-	pitestVersion.set("1.19.4")
 	jvmArgs.set(listOf("-XX:+EnableDynamicAgentLoading"))
 	verbose.set(true)
 }
