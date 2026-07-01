@@ -40,6 +40,9 @@ jobs:
       with:
         files: "**/build/test-results/test/TEST-*.xml"
 
+    - name: Create _TMP directory for jacoco-reporter bug
+      run: mkdir -p _TMP
+
     - name: JaCoCo Code Coverage Report
       id: jacoco_reporter
       uses: PavanMudigonda/jacoco-reporter@v5.2
