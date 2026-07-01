@@ -3,6 +3,8 @@ plugins {
 	kotlin("plugin.spring") version "2.3.21"
 	id("org.springframework.boot") version "4.1.0"
 	id("io.spring.dependency-management") version "1.1.7"
+	id("jacoco")
+	id("info.solidsoft.pitest") version "1.15.0"
 }
 
 group = "com.gestionlivre"
@@ -38,4 +40,18 @@ kotlin {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+	finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+	dependsOn(tasks.withType<Test>())
+	reports {
+		xml.required.set(true)
+		html.required.set(true)
+	}
+}
+
+pitest {
+	targetClasses.set(listOf("com.gestionlivre.tp_gestion_livre.domain.*"))
+	junit5PluginVersion.set("1.2.1")
 }
