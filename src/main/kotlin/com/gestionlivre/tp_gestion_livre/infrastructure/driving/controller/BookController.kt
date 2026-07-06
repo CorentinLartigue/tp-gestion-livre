@@ -1,0 +1,29 @@
+package com.gestionlivre.tp_gestion_livre.infrastructure.driving.controller
+
+import com.gestionlivre.tp_gestion_livre.domain.usecase.BookUseCase
+import com.gestionlivre.tp_gestion_livre.infrastructure.driving.controller.dto.BookDTO
+import com.gestionlivre.tp_gestion_livre.infrastructure.driving.controller.dto.toDto
+import org.springframework.http.HttpStatus
+import org.springframework.web.bind.annotation.*
+
+@RestController
+@RequestMapping("/books")
+class BookController(private val bookUseCase: BookUseCase) {
+
+    @GetMapping
+    fun listBooks(): List<BookDTO> {
+        return bookUseCase.listAllBooks().map { it.toDto() }
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    fun createBook(@RequestBody bookDTO: BookDTO) {
+        bookUseCase.addBook(bookDTO.toDomain())
+    }
+
+    @ExceptionHandler(IllegalArgumentException::class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    fun handleIllegalArgumentException(e: IllegalArgumentException): String? {
+        return e.message
+    }
+}
