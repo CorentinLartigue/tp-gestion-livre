@@ -13,7 +13,7 @@ import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.post
 
 @org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest(controllers = [BookController::class])
-class BookControllerTest(
+class BookControllerIT(
     private val mockMvc: MockMvc,
     @MockkBean private val bookUseCase: BookUseCase
 ) : FunSpec({

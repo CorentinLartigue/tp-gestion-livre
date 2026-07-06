@@ -23,6 +23,9 @@ repositories {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-jdbc")
+    implementation("org.postgresql:postgresql")
+    implementation("org.liquibase:liquibase-core")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
@@ -34,6 +37,7 @@ dependencies {
     testImplementation("io.kotest:kotest-assertions-core:5.9.1")
     testImplementation("io.kotest:kotest-property:5.9.1")
     testImplementation("io.mockk:mockk:1.13.8")
+    implementation(kotlin("stdlib"))
 }
 
 kotlin {
@@ -101,4 +105,8 @@ dependencies {
         exclude(module = "mockito-core")
     }
     testIntegrationImplementation("jakarta.servlet:jakarta.servlet-api")
+    testIntegrationImplementation("org.testcontainers:postgresql:1.19.1")
+    testIntegrationImplementation("org.testcontainers:jdbc-test:1.12.0")
+    testIntegrationImplementation("org.testcontainers:testcontainers:1.19.1")
+    testIntegrationImplementation("io.kotest.extensions:kotest-extensions-testcontainers:2.0.2")
 }
