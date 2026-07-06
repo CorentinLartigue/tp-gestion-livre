@@ -1,0 +1,67 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "develop", "main" ]
+  pull_request:
+    branches: [ "develop", "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up JDK 21
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+        cache: 'gradle'
+
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
+
+    - name: Build application
+      run: ./gradlew build -x test
+
+    - name: Run tests
+      run: ./gradlew test testIntegration
+
+    - name: Publish Test Results
+      uses: EnricoMi/publish-unit-test-result-action@v2
+      if: always()
+      with:
+        files: "**/build/test-results/test/TEST-*.xml"
+
+    - name: Create _TMP directory for jacoco-reporter bug
+      run: mkdir -p _TMP
+
+    - name: JaCoCo Code Coverage Report
+      id: jacoco_reporter
+      uses: PavanMudigonda/jacoco-reporter@v5.2
+      with:
+        coverage_results_path: build/reports/jacoco/test/jacocoTestReport.xml
+        coverage_report_name: Coverage
+        coverage_report_title: JaCoCo
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        skip_check_run: false
+        minimum_coverage: 80
+        fail_below_threshold: false
+        publish_only_summary: false
+
+    - name: Run PI Test (Mutation Testing)
+      run: ./gradlew pitest
+
+    - name: Upload PI Test Report
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: pitest-report
+        path: build/reports/pitest/
