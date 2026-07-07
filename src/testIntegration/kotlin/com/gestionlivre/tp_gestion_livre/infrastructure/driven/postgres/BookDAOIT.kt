@@ -30,7 +30,7 @@ class BookDAOIT(
         }
 
         test("should save a book and retrieve it") {
-            val bookToSave = Book("Les Misérables", "Victor Hugo")
+            val bookToSave = Book(title = "Les Misérables", author = "Victor Hugo")
             
             bookDAO.save(bookToSave)
             val result = bookDAO.findAll()
@@ -38,15 +38,30 @@ class BookDAOIT(
             result.size shouldBe 1
             result.first().title shouldBe "Les Misérables"
             result.first().author shouldBe "Victor Hugo"
+            result.first().isReserved shouldBe false
         }
 
         test("should return all saved books") {
-            bookDAO.save(Book("Candide", "Voltaire"))
-            bookDAO.save(Book("Zadig", "Voltaire"))
+            bookDAO.save(Book(title = "Candide", author = "Voltaire"))
+            bookDAO.save(Book(title = "Zadig", author = "Voltaire"))
             
             val result = bookDAO.findAll()
             
             result.map { it.title } shouldContainExactlyInAnyOrder listOf("Candide", "Zadig")
+        }
+
+        test("should find by id and update reservation status") {
+            bookDAO.save(Book(title = "1984", author = "George Orwell"))
+            val savedBook = bookDAO.findAll().first { it.title == "1984" }
+            
+            val retrieved = bookDAO.findById(savedBook.id!!)
+            retrieved?.title shouldBe "1984"
+            retrieved?.isReserved shouldBe false
+            
+            bookDAO.save(savedBook.copy(isReserved = true))
+            
+            val updated = bookDAO.findById(savedBook.id!!)
+            updated?.isReserved shouldBe true
         }
     }
 
