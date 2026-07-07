@@ -12,4 +12,10 @@ class BookUseCase(private val bookRepository: BookRepository) {
     fun listAllBooks(): List<Book> {
         return bookRepository.findAll().sortedBy { it.title }
     }
+
+    fun reserveBook(id: Int) {
+        val book = bookRepository.findById(id) ?: throw IllegalArgumentException("Livre introuvable")
+        check(!book.isReserved) { "Un livre déjà réservé ne peut pas être réservé à nouveau" }
+        bookRepository.save(book.copy(isReserved = true))
+    }
 }
