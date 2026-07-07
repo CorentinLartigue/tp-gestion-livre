@@ -4,7 +4,11 @@ import com.gestionlivre.tp_gestion_livre.domain.usecase.BookUseCase
 import com.gestionlivre.tp_gestion_livre.infrastructure.driving.controller.dto.BookDTO
 import com.gestionlivre.tp_gestion_livre.infrastructure.driving.controller.dto.toDto
 import org.springframework.http.HttpStatus
-import org.springframework.web.bind.annotation.*
+import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RestController
 
 @RestController
 @RequestMapping("/books")
