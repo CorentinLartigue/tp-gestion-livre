@@ -6,6 +6,7 @@ Application de gestion d'une liste de livres. Un livre est caractérisé uniquem
 ## Fonctionnalités principales
 - Ajout d'un nouveau livre.
 - Listing de tous les livres triés par ordre alphabétique.
+- Réservation d'un livre (un livre déjà réservé ne peut pas l'être à nouveau).
 
 ## Prérequis et Installation
 - **Java 21**
