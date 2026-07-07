@@ -24,6 +24,7 @@ Le projet est couvert par plusieurs niveaux de tests. Voici comment les lancer i
 - **Tests d'intégration** : `./gradlew testIntegration`
 - **Tests de composants (E2E)** : `./gradlew testComponent`
 - **Tests d'architecture** : `./gradlew testArchitecture`
+- **Linter de code** : `./gradlew detekt`
 - **Lancer tous les tests** : `./gradlew clean build`
 
 ## Architecture Hexagonale (DDD)
@@ -42,6 +43,7 @@ Le projet suit une organisation orientée métier, séparant clairement la logiq
 
 ## Stratégie de Tests
 Le projet applique une méthodologie stricte de tests logiciels (TDD, Pyramide des tests) :
+- **Qualité du code (Linting)** : Analyse statique avec `Detekt` pour garantir les conventions Kotlin.
 - **Tests Unitaires** : Isolation complète avec `Kotest` et `MockK` (pour la logique métier).
 - **Tests d'Intégration** : Validation de l'infrastructure avec `MockMvc` (côté Web) et `Testcontainers` (côté BDD).
 - **Tests de Composants (E2E)** : Validation des parcours fonctionnels de bout-en-bout avec `Cucumber` (langage Gherkin) et `RestAssured`.
