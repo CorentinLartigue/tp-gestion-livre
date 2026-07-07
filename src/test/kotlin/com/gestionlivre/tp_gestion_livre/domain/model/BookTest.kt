@@ -13,7 +13,7 @@ class BookTest : FunSpec({
 
         // Act
         val exception = shouldThrow<IllegalArgumentException> {
-            Book(emptyTitle, author)
+            Book(title = emptyTitle, author = author)
         }
 
         // Assert
@@ -27,7 +27,7 @@ class BookTest : FunSpec({
 
         // Act
         val exception = shouldThrow<IllegalArgumentException> {
-            Book(title, emptyAuthor)
+            Book(title = title, author = emptyAuthor)
         }
 
         // Assert

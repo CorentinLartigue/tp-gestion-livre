@@ -16,12 +16,10 @@ import io.mockk.mockk
 class BookUseCasePropertyTest : FunSpec({
 
     test("La liste retournée contient tous les éléments de la liste stockée (invariant)") {
-        // Générateur pour des chaînes non vides (requis par la validation de la classe Book)
         val nonBlankString = Arb.stringPattern("[a-zA-Z0-9]+")
         
-        // Générateur de Livres aléatoires
         val bookArb = Arb.bind(nonBlankString, nonBlankString) { title, author ->
-            Book(title, author)
+            Book(title = title, author = author)
         }
 
         checkAll(Arb.list(bookArb)) { storedBooks ->

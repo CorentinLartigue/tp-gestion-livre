@@ -12,11 +12,16 @@ import io.restassured.http.ContentType
 import io.restassured.path.json.JsonPath
 import io.restassured.response.Response
 import org.springframework.boot.test.web.server.LocalServerPort
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.jdbc.core.JdbcTemplate
 
 class BookStepDefs {
 
     @LocalServerPort
     private var port: Int = 0
+
+    @Autowired
+    private lateinit var jdbcTemplate: JdbcTemplate
 
     private var lastDataResult: Response? = null
 
@@ -24,6 +29,7 @@ class BookStepDefs {
     fun setup(scenario: Scenario) {
         RestAssured.baseURI = "http://localhost:$port"
         RestAssured.enableLoggingOfRequestAndResponseIfValidationFails()
+        jdbcTemplate.execute("TRUNCATE TABLE book RESTART IDENTITY")
     }
 
     @Given("the user creates the book {string} by {string}")
@@ -45,6 +51,19 @@ class BookStepDefs {
             .statusCode(201)
     }
 
+    @When("the user reserves the book {string}")
+    fun reserveBook(title: String) {
+        val response = given().`when`().get("/books").then().extract().response()
+        val books = response.jsonPath().getList<Map<String, Any>>("")
+        val bookId = books.first { it["title"] == title }["id"] as Int
+        
+        given()
+            .`when`()
+            .post("/books/$bookId/reserve")
+            .then()
+            .statusCode(200)
+    }
+
     @When("the user get all books")
     fun getAllData() {
         lastDataResult = given()
@@ -61,8 +80,10 @@ class BookStepDefs {
         val expectedResponse = payload.joinToString(separator = ",", prefix = "[", postfix = "]") { line ->
             """
             {
+              "id": ${line["id"]},
               "title": "${line["title"]}",
-              "author": "${line["author"]}"
+              "author": "${line["author"]}",
+              "reserved": ${line["reserved"]}
             }
             """.trimIndent()
         }
