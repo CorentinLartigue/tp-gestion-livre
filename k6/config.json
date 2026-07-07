@@ -1,0 +1,22 @@
+{
+  "discardResponseBodies": false,
+  "scenarios": {
+    "api_endpoints_config": {
+      "executor": "constant-arrival-rate",
+      "rate": 10,
+      "timeUnit": "1s",
+      "duration": "10s",
+      "preAllocatedVUs": 5,
+      "maxVUs": 50,
+      "exec": "test_api_endpoints_config"
+    }
+  },
+  "thresholds": {
+    "failed_requests": [
+      "rate<0.01"
+    ],
+    "http_req_duration{scenario:api_endpoints_config}": [
+      "p(95)<500"
+    ]
+  }
+}
