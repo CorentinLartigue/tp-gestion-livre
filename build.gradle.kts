@@ -20,25 +20,7 @@ repositories {
     mavenCentral()
 }
 
-dependencies {
-    implementation("org.springframework.boot:spring-boot-starter")
-    implementation("org.springframework.boot:spring-boot-starter-web")
-    implementation("org.springframework.boot:spring-boot-starter-jdbc")
-    implementation("org.postgresql:postgresql")
-    implementation("org.liquibase:liquibase-core")
-    implementation("org.jetbrains.kotlin:kotlin-reflect")
-    testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testImplementation("io.kotest:kotest-runner-junit5:5.9.1") {
-        exclude(group = "org.junit.platform")
-        exclude(group = "org.junit.jupiter")
-    }
-    testImplementation("io.kotest:kotest-assertions-core:5.9.1")
-    testImplementation("io.kotest:kotest-property:5.9.1")
-    testImplementation("io.mockk:mockk:1.13.8")
-    implementation(kotlin("stdlib"))
-}
+
 
 kotlin {
     compilerOptions {
@@ -88,6 +70,15 @@ testing {
                 runtimeClasspath += sourceSets.main.get().output
             }
         }
+        val testComponent by registering(JvmTestSuite::class) {
+            sources {
+                kotlin {
+                    setSrcDirs(listOf("src/testComponent/kotlin"))
+                }
+                compileClasspath += sourceSets.main.get().output
+                runtimeClasspath += sourceSets.main.get().output
+            }
+        }
     }
 }
 
@@ -95,7 +86,29 @@ val testIntegrationImplementation: Configuration by configurations.getting {
     extendsFrom(configurations.implementation.get())
 }
 
+val testComponentImplementation: Configuration by configurations.getting {
+    extendsFrom(configurations.implementation.get())
+}
+
 dependencies {
+    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-jdbc")
+    implementation("org.postgresql:postgresql")
+    implementation("org.liquibase:liquibase-core")
+    implementation("org.jetbrains.kotlin:kotlin-reflect")
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("io.kotest:kotest-runner-junit5:5.9.1") {
+        exclude(group = "org.junit.platform")
+        exclude(group = "org.junit.jupiter")
+    }
+    testImplementation("io.kotest:kotest-assertions-core:5.9.1")
+    testImplementation("io.kotest:kotest-property:5.9.1")
+    testImplementation("io.mockk:mockk:1.13.8")
+    implementation(kotlin("stdlib"))
+
     testIntegrationImplementation("io.mockk:mockk:1.13.8")
     testIntegrationImplementation("io.kotest:kotest-assertions-core:5.9.1")
     testIntegrationImplementation("io.kotest:kotest-runner-junit5:5.9.1")
@@ -109,4 +122,14 @@ dependencies {
     testIntegrationImplementation("org.testcontainers:jdbc-test:1.12.0")
     testIntegrationImplementation("org.testcontainers:testcontainers:1.19.1")
     testIntegrationImplementation("io.kotest.extensions:kotest-extensions-testcontainers:2.0.2")
+
+    testComponentImplementation("io.cucumber:cucumber-java:7.14.0")
+    testComponentImplementation("io.cucumber:cucumber-spring:7.14.0")
+    testComponentImplementation("io.cucumber:cucumber-junit:7.14.0")
+    testComponentImplementation("io.cucumber:cucumber-junit-platform-engine:7.14.0")
+    testComponentImplementation("io.rest-assured:rest-assured:5.3.2")
+    testComponentImplementation("org.junit.platform:junit-platform-suite:1.10.0")
+    testComponentImplementation("org.testcontainers:postgresql:1.19.1")
+    testComponentImplementation("io.kotest:kotest-assertions-core:5.9.1")
+    testComponentImplementation("org.springframework.boot:spring-boot-starter-test")
 }
